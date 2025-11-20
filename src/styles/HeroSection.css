@@ -1,0 +1,151 @@
+/* ================================================= */
+/* --- HERO SECTION LAYOUT --- */
+/* ================================================= */
+.hero-section {
+  display: flex;
+  align-items: center;
+  /* Set a min-height or padding to define the section size */
+  min-height: 500px; 
+  min-height: 35%;
+  background-color: white; 
+  /* Maximum width for content and padding on the sides */
+  max-width: 1200px;
+  margin: 0 auto; 
+}
+
+/* 1. Left Content Column Styling */
+.hero-content {
+  flex: 1; /* Takes up 50% of the width */
+  padding: 40px;
+  /* Align text content to the left */
+  text-align: left; 
+}
+
+/* 2. Right Image Column Styling */
+.hero-image-container {
+  flex: 1; /* Takes up 50% of the width */
+  overflow: hidden; /* Important to contain the image */
+  height: 100%;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ensures image covers the container without distortion */
+  display: block;
+}
+
+
+/* ================================================= */
+/* --- TEXT & FORM STYLES --- */
+/* ================================================= */
+.hero-title {
+  font-size: 60px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 10px;
+  line-height: 1.1;
+}
+
+/* Highlighted Text (Pink/Red) */
+.hero-title .highlight-text {
+  color: #eb4e82; /* Pink color */
+}
+
+.hero-subtitle {
+  font-size: 26px;
+  color: #555;
+  margin-bottom: 30px;
+  max-width: 80%; /* Limit width of subtext */
+}
+
+/* --- SEARCH FORM STYLES --- */
+.search-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* Space between input and button */
+  max-width: 520; /* Limit the width of the form elements */
+}
+
+.search-input-wrapper {
+  display: flex;
+  align-items: center;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 10px 15px;
+}
+
+.search-icon {
+  margin-right: 10px;
+  color: #999;
+}
+
+.location-input {
+  flex-grow: 1;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  padding: 5px 0;
+}
+
+/* Gradient Search Button */
+.search-button {
+  height: 50px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  
+  /* Applying the pink-to-orange gradient */
+  background: linear-gradient(to right, #eb4e82, #ff8c42); 
+  box-shadow: 0 4px 6px rgba(235, 78, 130, 0.4);
+  transition: opacity 0.2s;
+}
+
+.search-button:hover {
+  opacity: 0.9;
+}
+
+
+/* ================================================= */
+/* --- MOBILE RESPONSIVENESS (Screen width <= 768px) --- */
+/* ================================================= */
+@media (max-width: 768px) {
+  .hero-section {
+    flex-direction: column-reverse; /* Put the image on top for mobile */
+    min-height: auto;
+    padding-bottom: 40px;
+  }
+  
+  /* Image takes full width and height is constrained */
+  .hero-image-container {
+    height: 300px; 
+    width: 100%;
+    /* Remove padding around the image */
+    padding: 0; 
+  }
+
+  .hero-content {
+    padding: 30px 20px 0 20px; /* Adjust padding for mobile */
+    text-align: center; /* Center text on mobile */
+  }
+
+  .hero-title {
+    font-size: 36px;
+  }
+  
+  .hero-subtitle {
+    font-size: 14px;
+    max-width: 100%;
+  }
+
+  /* Center the search container on mobile */
+  .search-container {
+    margin: 0 auto; 
+    width: 100%;
+    max-width: 350px;
+  }
+}

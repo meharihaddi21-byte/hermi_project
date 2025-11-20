@@ -1,0 +1,104 @@
+/* ================================================= */
+/* --- CONTENT BLOCK STYLES --- */
+/* ================================================= */
+.content-block-wrapper {
+  max-width: 900px; /* Constrain width for better readability */
+  margin: 40px auto 20px auto; /* Center the block */
+  padding: 0 20px;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+/* Main Text Section */
+.main-content-block h2 {
+  font-size: 30px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.main-content-block h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+  margin: 30px 0 10px 0;
+}
+
+.main-content-block p {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 15px;
+}
+
+/* Bold text inside paragraphs */
+.main-content-block p strong {
+    font-weight: 700;
+}
+
+
+/* ================================================= */
+/* --- COLLAPSIBLE FOOTER SECTIONS --- */
+/* ================================================= */
+.collapsible-footer {
+  margin-top: 50px;
+}
+
+.collapsible-section {
+  border-bottom: 1px solid #eee;
+  padding: 0;
+}
+
+.collapsible-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  cursor: pointer;
+}
+
+.collapsible-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+}
+
+/* Arrow Icon */
+.arrow {
+  font-size: 20px;
+  font-weight: bold;
+  color: #777;
+  transform: rotate(90deg); /* Arrow points right by default */
+  transition: transform 0.3s ease;
+}
+
+.arrow.open {
+  transform: rotate(-90deg); /* Arrow points up when open */
+}
+
+/* Collapsible Content */
+.collapsible-content {
+  /* Hide the content initially */
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out;
+}
+
+.collapsible-content.open {
+  /* Set max-height large enough to hold content when open */
+  max-height: 500px; 
+  padding-bottom: 15px; 
+}
+
+/* Styling for the example list in the open content */
+.collapsible-content .search-list {
+    list-style: none;
+    padding: 0;
+    margin: 5px 0 0 0;
+}
+
+.collapsible-content .search-list li {
+    font-size: 14px;
+    color: #555;
+    padding: 3px 0;
+}

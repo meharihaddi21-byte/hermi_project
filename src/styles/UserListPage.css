@@ -1,0 +1,459 @@
+/* ================================================= */
+/* --- BASE PAGE LAYOUT & TYPOGRAPHY --- */
+/* ================================================= */
+
+.user-list-page {
+  padding: 80px 40px 40px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  font-family: Arial, sans-serif;
+}
+
+.filter-results-count {
+  font-size: 14px;
+  color: #555;
+}
+
+/* ================================================= */
+/* --- FILTER HEADER & TOGGLE BUTTON --- */
+/* ================================================= */
+
+.filter-toggle-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  margin-bottom: 20px;
+}
+
+.toggle-filters-btn {
+  background-color: #f06292;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px;
+  transition: background-color 0.2s, box-shadow 0.2s;
+  white-space: nowrap;
+}
+
+.toggle-filters-btn:hover {
+  background-color: #e53980;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* ================================================= */
+/* --- MAIN FILTER CONTAINER --- */
+/* ================================================= */
+
+.filters-container {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-end;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 150px;
+}
+
+/* for native selects */
+.feature-select-dropdown {
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* ================================================= */
+/* --- DROPDOWN / ACCORDION --- */
+/* ================================================= */
+
+.features-dropdown-wrapper,
+.categories-dropdown-wrapper,
+.extra-content-dropdown-wrapper,
+.location-dropdown-wrapper,
+.radius-dropdown-wrapper,
+.services-dropdown-wrapper {
+  position: relative;
+}
+
+.filter-dropdown-trigger {
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background-color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  font-size: 14px;
+  min-width: 150px;
+  height: 38px;
+}
+
+.filter-dropdown-trigger:hover {
+  border-color: #f06292;
+}
+
+.filter-dropdown-trigger.open {
+  border-color: #f06292;
+}
+
+.filter-dropdown-trigger .arrow {
+  transition: transform 0.3s;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.filter-dropdown-trigger.open .arrow {
+  transform: rotate(180deg);
+}
+
+/* Base dropdown content */
+.features-dropdown-content,
+.categories-dropdown-content,
+.extra-content-dropdown-content,
+.location-dropdown-content,
+.radius-dropdown-content,
+.services-dropdown-content {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 20;
+  width: 300px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  padding: 10px 0;
+  margin-top: 10px;
+}
+
+.services-dropdown-content {
+  max-height: 400px;
+  overflow-y: auto;
+  padding-top: 0;
+}
+
+/* Header */
+.features-header,
+.services-header-sticky {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px;
+}
+
+.services-header-sticky {
+  position: sticky;
+  top: 0;
+  background-color: white;
+  z-index: 21;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.features-title {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.clear-all {
+  font-size: 12px;
+  color: #999;
+  cursor: pointer;
+}
+
+.apply-btn {
+  background-color: #f06292;
+  color: white;
+  border: none;
+  padding: 6px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+/* Section formatting */
+.feature-section {
+  padding: 10px 15px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.feature-section:last-child {
+  border-bottom: none;
+}
+
+.feature-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+
+.feature-value {
+  color: #f06292;
+  font-weight: 600;
+}
+
+/* ================================================= */
+/* --- SERVICE SEARCH --- */
+/* ================================================= */
+
+.service-search-section {
+  padding: 10px 15px 15px 15px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.search-input-wrapper {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 5px 10px;
+  background-color: #f7f7f7;
+}
+
+.search-icon {
+  font-size: 16px;
+  color: #999;
+  margin-right: 5px;
+}
+
+.service-search-input {
+  flex-grow: 1;
+  border: none;
+  padding: 5px 0;
+  font-size: 14px;
+  background-color: transparent;
+  outline: none;
+}
+
+/* ================================================= */
+/* --- CUSTOM CHECKBOX --- */
+/* ================================================= */
+
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.checkbox-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 8px 10px;
+  background-color: #f7f7f7;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  border: 1px solid transparent;
+}
+
+.checkbox-option:hover {
+  background-color: #eee;
+}
+
+/* Hide native box */
+.checkbox-option input[type="checkbox"] {
+  opacity: 0;
+  position: absolute;
+}
+
+/* Custom square */
+.checkbox-option::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  border: 2px solid #ccc;
+  border-radius: 4px;
+  margin-right: 10px;
+  background: white;
+}
+
+/* Checkmark */
+.checkbox-option::after {
+  content: "✓";
+  position: absolute;
+  left: 10px;
+  font-size: 12px;
+  color: white;
+  display: none;
+}
+
+/* Checked state */
+.checkbox-option input:checked ~ * {
+  color: #f06292;
+}
+
+.checkbox-option input:checked + span {
+  color: #f06292;
+}
+
+.checkbox-option:has(input:checked) {
+  background-color: #fff2f5;
+  border-color: #f06292;
+}
+
+.checkbox-option:has(input:checked)::before {
+  background-color: #f06292;
+  border-color: #f06292;
+}
+
+.checkbox-option:has(input:checked)::after {
+  display: block;
+}
+
+/* ================================================= */
+/* --- CUSTOM RADIO --- */
+/* ================================================= */
+
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.radio-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 8px 10px;
+  background-color: #f7f7f7;
+  border-radius: 5px;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.radio-option:hover {
+  background-color: #eee;
+}
+
+/* Hide native circle */
+.radio-option input[type="radio"] {
+  opacity: 0;
+  position: absolute;
+}
+
+/* Custom circle */
+.radio-option::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border: 2px solid #ccc;
+  border-radius: 50%;
+  margin-right: 10px;
+  background-color: white;
+}
+
+/* Inner dot */
+.radio-option::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: #f06292;
+  border-radius: 50%;
+  position: absolute;
+  left: 13px;
+  display: none;
+}
+
+/* Checked */
+.radio-option:has(input:checked) {
+  background-color: #fff2f5;
+  border-color: #f06292;
+}
+
+.radio-option:has(input:checked)::before {
+  border-color: #f06292;
+}
+
+.radio-option:has(input:checked)::after {
+  display: block;
+}
+
+/* ================================================= */
+/* --- AGE SLIDER --- */
+/* ================================================= */
+
+.range-slider-container {
+  position: relative;
+  width: 100%;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  margin: 10px 0;
+}
+
+.range-slider-container::before {
+  content: '';
+  width: 100%;
+  height: 4px;
+  background: #e0e0e0;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.slider-track {
+  position: absolute;
+  height: 4px;
+  background: #f06292;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.range-min,
+.range-max {
+  position: absolute;
+  width: 100%;
+  pointer-events: auto;
+  opacity: 0;
+}
+
+/* ================================================= */
+/* --- CARDS GRID --- */
+/* ================================================= */
+
+.profile-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 25px;
+  justify-content: center;
+}
+
+/* ================================================= */
+/* --- RESPONSIVE --- */
+/* ================================================= */
+
+@media (max-width: 768px) {
+  .user-list-page {
+    padding: 80px 20px 20px 20px;
+  }
+
+  .filters-container {
+    flex-direction: column;
+    margin-bottom: 15px;
+  }
+
+  .profile-cards-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}

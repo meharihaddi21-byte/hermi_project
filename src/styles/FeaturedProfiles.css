@@ -1,0 +1,181 @@
+/* ================================================= */
+/* --- SECTION CONTAINER & HEADER --- */
+/* ================================================= */
+.featured-profiles-section {
+  max-width: 1200px;
+  margin: 40px auto; /* Center the section with vertical spacing */
+  padding: 0 20px;
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9; /* Light grey background */
+  border: 1px solid #e0e0e0; /* Subtle grey border */
+  border-radius: 12px; /* Rounded corners */
+  padding: 25px; /* Inner padding for content */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.section-header {
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 25px;
+  text-align: left;
+}
+
+.header-icon {
+  color: #eb4e82; /* Pink color for the icon */
+  margin-right: 8px;
+}
+
+/* ================================================= */
+/* --- PROFILES GRID LAYOUT --- */
+/* ================================================= */
+
+.profiles-grid {
+  display: grid;
+  /* Create 5 equal columns on desktop, with a small gap */
+  grid-template-columns: repeat(5, 1fr); 
+  gap: 15px;
+}
+
+
+/* ================================================= */
+/* --- INDIVIDUAL CARD STYLES --- */
+/* ================================================= */
+
+.profile-card {
+  background-color: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); /* Subtle shadow for lift */
+  transition: transform 0.2s;
+  cursor: pointer;
+  position: relative;
+}
+
+.profile-card:hover {
+  transform: translateY(-3px); /* Slight lift effect on hover */
+}
+
+/* Image Wrapper */
+.card-image-wrapper {
+  position: relative;
+  width: 100%;
+  /* Maintain aspect ratio similar to the image (slightly vertical) */
+  padding-top: 130%; 
+}
+
+.profile-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Verification Checkmark */
+.verified-check {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background-color: white;
+  color: #28a745; /* Green checkmark */
+  border-radius: 50%;
+  padding: 2px 4px;
+  font-size: 10px;
+  line-height: 1;
+  font-weight: bold;
+}
+
+/* Details Section */
+.card-details {
+  padding: 10px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  white-space: nowrap; /* Prevent wrapping */
+  overflow: hidden;
+  text-overflow: ellipsis; /* Use ellipsis for long names */
+}
+
+.profile-location {
+  font-size: 12px;
+  color: #888;
+  margin-top: 2px;
+}
+
+/* --- Special Party Card Styling --- */
+.profile-card.party-card {
+  background-color: black;
+  color: white;
+}
+
+/* Reset image settings for the black card */
+.profile-card.party-card .profile-image {
+    opacity: 0.1; /* Keeps the background black but can show a faint image */
+}
+
+.party-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    text-align: center;
+}
+
+.party-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: white;
+    margin: 0;
+}
+
+.party-link {
+    font-size: 10px;
+    color: #bbb;
+    margin: 5px 0 15px 0;
+    text-decoration: none;
+}
+
+.party-logo {
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    padding: 5px 10px;
+    border: 1px solid white;
+    margin-top: 10px;
+}
+
+/* --- MOBILE RESPONSIVENESS (Screen width <= 768px) --- */
+@media (max-width: 992px) {
+  .profiles-grid {
+    /* Change to 4 columns on medium screens */
+    grid-template-columns: repeat(4, 1fr); 
+  }
+}
+
+@media (max-width: 768px) {
+  .profiles-grid {
+    /* Change to 3 columns on tablet/small screens */
+    grid-template-columns: repeat(3, 1fr); 
+  }
+}
+
+@media (max-width: 500px) {
+  .profiles-grid {
+    /* Change to 2 columns on mobile */
+    grid-template-columns: repeat(2, 1fr); 
+  }
+}

@@ -1,33 +1,58 @@
-import { Link } from "react-router-dom";
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import '../styles/navbar.css';
 
-const Navbar = () => {
-  return (
-    <nav style={styles.nav}>
-      <h2 style={styles.logo}>Ethio Drive Track</h2>
-      <div>
-        <Link style={styles.link} to="/">Home</Link>
-        <Link style={styles.link} to="/about">About</Link>
-        <Link style={styles.link} to="/login">Login</Link>
-      </div>
-    </nav>
-  );
+const NavBar = () => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  const toggleMenu = () => {
+    setIsOpen(!isOpen);
+  };
+
+  return (
+    <nav className="navbar">
+
+      {/* Brand - NOW LINKS TO HOME PAGE ("/") */}
+      <div className="navbar-brand">
+        <Link to="/" className="navbar-title">
+          EROBELLA
+        </Link>
+      </div>
+
+      {/* Hamburger Icon */}
+      <div className="mobile-menu-icon" onClick={toggleMenu}>
+        <div className="bar"></div>
+        <div className="bar"></div>
+        <div className="bar"></div>
+      </div>
+
+      {/* Desktop Links */}
+      <div className="navbar-links desktop-only">
+        <Link to="/profiles/female" className="nav-link">Female Escorts</Link>
+        <Link to="/profiles/male" className="nav-link">Male Escorts</Link>
+      </div>
+
+      {/* Desktop Auth */}
+      <div className="navbar-auth desktop-only">
+        <button className="auth-button sign-in">Sign in</button>
+        <button className="auth-button sign-up">Sign up</button>
+      </div>
+
+      {/* Mobile Menu */}
+      <div className={`mobile-nav-menu ${isOpen ? 'open' : ''}`}>
+
+        {/* Mobile Links */}
+        <Link to="/profiles/female" className="mobile-nav-item">Female Escorts</Link>
+        <Link to="/profiles/male" className="mobile-nav-item">Male Escorts</Link>
+
+        {/* Mobile Auth Buttons */}
+        <div className="mobile-auth-buttons">
+          <button className="auth-button sign-in-mobile">Sign in</button>
+          <button className="auth-button sign-up-mobile">Sign up</button>
+        </div>
+      </div>
+    </nav>
+  );
 };
 
-const styles = {
-  nav: {
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-    padding: "15px 30px",
-    background: "#222",
-    color: "white"
-  },
-  logo: { margin: 0 },
-  link: {
-    margin: "0 30px",
-    textDecoration: "none",
-    color: "white"
-  }
-};
-
-export default Navbar;
+export default NavBar;
